@@ -1,11 +1,10 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-rosa: #f3cdbf;
-  --color-coral: #d9654a;
-  --color-mostaza: #e2a02b;
-  --color-monte: #1d2b25;
-  --color-paja: #f4eee2;
+  --color-vino: #6b1a2c;
+  --color-paja: #f0c65a;
+  --color-crudo: #f6ead0;
+  --color-cafe: #2a1512;
   --font-titulo: var(--fuente-titulo), Georgia, serif;
   --font-texto: var(--fuente-texto), system-ui, sans-serif;
 }
@@ -15,12 +14,12 @@ html {
 }
 
 body {
-  background: var(--color-rosa);
-  color: var(--color-monte);
+  background: var(--color-vino);
+  color: var(--color-crudo);
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-coral);
+  outline: 3px solid var(--color-paja);
   outline-offset: 3px;
 }
 

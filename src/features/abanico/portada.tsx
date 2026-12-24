@@ -50,21 +50,21 @@ export function Portada() {
     <section
       id="inicio"
       ref={seccion}
-      className="relative h-[230vh] bg-rosa motion-reduce:h-auto"
+      className="relative h-[230vh] bg-vino motion-reduce:h-auto"
     >
       <div className="sticky top-0 h-svh overflow-hidden">
         <h1
-          className={`absolute inset-x-0 top-[10svh] text-center font-titulo text-[25vw] leading-[0.92] sm:top-[13svh] sm:text-[14.4vw] sm:leading-none sm:whitespace-nowrap text-coral transition-opacity duration-500 ${momento >= 0 && !quieto ? "opacity-20" : ""}`}
+          className={`absolute inset-x-0 top-[10svh] text-center font-titulo text-[25vw] leading-[0.92] sm:top-[13svh] sm:text-[14.4vw] sm:leading-none sm:whitespace-nowrap text-paja transition-opacity duration-500 ${momento >= 0 && !quieto ? "opacity-20" : ""}`}
         >
           {marca.nombre}
         </h1>
 
         <div className="absolute inset-x-0 top-[16svh] bottom-[14svh]">
           <Image
-            src="/imagenes/abanicos/atardecer-recorte.webp"
-            alt="Abanico de paja toquilla rosado, mostaza y verde oscuro, con aro de madera"
+            src="/imagenes/abanicos/laberinto-recorte.webp"
+            alt="Abanico de paja toquilla color paja con dibujos café oscuro y aro de madera"
             fill
-            priority
+            preload
             sizes="100vw"
             className={`object-contain transition-opacity duration-300 ${lista && !quieto ? "opacity-0" : ""}`}
           />

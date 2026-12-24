@@ -12,7 +12,7 @@ import {
 } from "three";
 import { crearAro, crearCanto, crearCara } from "./geometria";
 
-const TEXTURA = "/imagenes/abanicos/atardecer-tejido.webp";
+const TEXTURA = "/imagenes/abanicos/laberinto-tejido.webp";
 
 /** Mismo corte que `md:` en Tailwind, donde la frase pasa al costado. */
 const ANCHO_MD = 768;
@@ -97,18 +97,20 @@ function Abanico({ progreso, alEstarListo }: PropsEscena) {
       p.giro + Math.sin(t * 0.9) * 0.09 + pointer.x * 0.1,
       p.ladea + Math.sin(t * 0.9 + 0.6) * 0.03,
     );
-    const base = Math.min(viewport.width / 3.55, viewport.height / 2.95, 1.45);
+    const base = Math.min(viewport.width / 3.2, viewport.height / 2.95, 1.45);
     g.scale.setScalar(base * p.zoom);
-    g.position.y = base * 0.48;
-    // En pantallas anchas se corre a la derecha para dejarle sitio a la frase.
-    g.position.x = size.width >= ANCHO_MD ? p.lado * viewport.width : 0;
+    // En pantallas anchas baja un poco para que se lea el nombre, y se corre a
+    // la derecha para dejarle sitio a la frase.
+    const ancha = size.width >= ANCHO_MD;
+    g.position.y = base * (ancha ? 0.3 : 0.48);
+    g.position.x = ancha ? p.lado * viewport.width : 0;
   });
 
   const cara = {
     map: piezas.tejido,
     bumpMap: piezas.tejido,
     bumpScale: 1.2,
-    roughness: 0.78,
+    roughness: 1,
     alphaTest: 0.5,
     side: DoubleSide,
   };
@@ -121,7 +123,7 @@ function Abanico({ progreso, alEstarListo }: PropsEscena) {
         <meshStandardMaterial {...cara} />
       </mesh>
       <mesh geometry={piezas.canto}>
-        <meshStandardMaterial color="#b4604c" roughness={0.9} side={DoubleSide} />
+        <meshStandardMaterial color="#8f6c34" roughness={0.9} side={DoubleSide} />
       </mesh>
       <mesh geometry={piezas.aro}>
         <meshStandardMaterial map={piezas.madera} roughness={0.55} />
@@ -148,7 +150,7 @@ export default function EscenaAbanico({ activa = true, ...props }: PropsEscena) 
       gl={{ alpha: true, antialias: true }}
       style={{ touchAction: "pan-y" }}
     >
-      <ambientLight intensity={1.7} />
+      <ambientLight intensity={1.5} />
       <directionalLight position={[-3, 4, 5]} intensity={2.3} color="#fff1df" />
       <directionalLight position={[4, 1, -5]} intensity={2} color="#ffd9c4" />
       <Abanico {...props} />

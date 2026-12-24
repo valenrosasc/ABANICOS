@@ -34,7 +34,7 @@ export function Fila({ fotos, haciaLaDerecha = false, pausada, quieta }: Props) 
                     sizes="(max-width: 640px) 80vw, 45vw"
                     className="object-cover"
                   />
-                  <figcaption className="absolute inset-x-0 bottom-0 bg-linear-to-t from-monte/85 to-transparent px-4 pt-12 pb-3 text-base font-medium text-paja sm:text-lg">
+                  <figcaption className="absolute inset-x-0 bottom-0 bg-linear-to-t from-cafe/85 to-transparent px-4 pt-12 pb-3 text-base font-medium text-crudo sm:text-lg">
                     {f.pie}
                   </figcaption>
                 </figure>

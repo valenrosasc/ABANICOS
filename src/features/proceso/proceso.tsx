@@ -12,7 +12,7 @@ export function Proceso() {
   const quieta = useMovimientoReducido();
 
   return (
-    <section id="proceso" className="bg-monte pt-20 pb-10 text-paja sm:pt-28">
+    <section id="proceso" className="bg-cafe pt-20 pb-10 text-crudo sm:pt-28">
       <div className="mx-auto max-w-3xl px-5 pb-14 text-center sm:pb-20">
         <h2 className="font-titulo text-[clamp(2.2rem,5.4vw,4rem)] leading-[1.05] text-balance">
           De la palma a tu mano
@@ -51,7 +51,7 @@ export function Proceso() {
           <button
             type="button"
             onClick={() => setPausada((p) => !p)}
-            className="min-h-11 cursor-pointer rounded-full border border-paja/50 px-5 text-sm font-semibold hover:bg-paja hover:text-monte"
+            className="min-h-11 cursor-pointer rounded-full border border-crudo/50 px-5 text-sm font-semibold hover:bg-crudo hover:text-cafe"
           >
             {pausada ? "Reanudar fotos" : "Pausar fotos"}
           </button>

@@ -7,22 +7,22 @@ import {
 } from "three";
 
 /**
- * Medidas tomadas de la foto original, en píxeles. El centro del aro es el
- * origen de la escena y cada unidad equivale a `ESCALA` píxeles.
+ * Medidas sacadas de la foto del abanico, ya enderezada. El centro del aro es
+ * el origen de la escena. Si cambia el abanico, cambian RECORTE y CONTORNO.
  */
-const ESCALA = 300;
-const CENTRO = { x: 566, y: 187 };
-const RECORTE = { x: 68, y: 180, ancho: 980, alto: 520 };
+const RECORTE = { x: -1.3588, y: 0.2155, ancho: 2.8699, alto: 1.8041 };
 const GROSOR_ARO = 0.075;
 
 /** Contorno del tejido, de la punta izquierda a la derecha. */
 const CONTORNO: [number, number][] = [
-  [395, 203], [300, 203], [200, 210], [150, 222], [80, 241], [78, 260],
-  [88, 330], [98, 385], [120, 435], [150, 490], [190, 535], [240, 580],
-  [300, 622], [360, 650], [420, 670], [480, 683], [540, 689], [600, 686],
-  [660, 675], [720, 655], [780, 627], [840, 590], [890, 555], [930, 515],
-  [965, 470], [985, 440], [1000, 400], [1012, 350], [1016, 320], [1035, 245],
-  [1036, 232], [1000, 218], [940, 200], [890, 190], [800, 188], [735, 190],
+  [-0.489, 0.07], [-0.625, 0.131], [-0.791, 0.179], [-0.993, 0.192], [-1.169, 0.184],
+  [-1.31, 0.164], [-1.333, 0.022], [-1.328, -0.154], [-1.29, -0.364], [-1.252, -0.574],
+  [-1.196, -0.758], [-1.109, -0.933], [-0.972, -1.072], [-0.849, -1.209], [-0.696, -1.337],
+  [-0.537, -1.436], [-0.346, -1.512], [-0.15, -1.559], [0.053, -1.564], [0.258, -1.555],
+  [0.44, -1.513], [0.627, -1.442], [0.785, -1.366], [0.948, -1.263], [1.085, -1.14],
+  [1.208, -1.015], [1.321, -0.859], [1.411, -0.67], [1.472, -0.447], [1.487, -0.217],
+  [1.483, -0.012], [1.478, 0.163], [1.365, 0.182], [1.185, 0.154], [1.003, 0.112],
+  [0.822, 0.075], [0.668, 0.022], [0.537, 0.024],
 ];
 
 /** Leve comba del tejido: plano junto al aro y curvo hacia las puntas. */
@@ -36,14 +36,9 @@ const separacion = (x: number, y: number) => {
 };
 
 export function crearCara(lado: 1 | -1) {
-  const ancho = RECORTE.ancho / ESCALA;
-  const alto = RECORTE.alto / ESCALA;
+  const { ancho, alto } = RECORTE;
   const g = new PlaneGeometry(ancho, alto, 90, 50);
-  g.translate(
-    (RECORTE.x - CENTRO.x) / ESCALA + ancho / 2,
-    (CENTRO.y - RECORTE.y) / ESCALA - alto / 2,
-    0,
-  );
+  g.translate(RECORTE.x + ancho / 2, RECORTE.y - alto / 2, 0);
   const p = g.attributes.position;
   for (let i = 0; i < p.count; i++) {
     const x = p.getX(i);
@@ -60,8 +55,8 @@ export function crearCanto() {
   const posiciones: number[] = [];
   const indices: number[] = [];
   CONTORNO.forEach(([px, py], i) => {
-    const x = ((px - CENTRO.x) / ESCALA) * 0.997;
-    const y = ((CENTRO.y - py) / ESCALA) * 0.997;
+    const x = px * 0.994;
+    const y = py * 0.994;
     const peso = Math.min(1, Math.max(0, Math.hypot(x, y) - 0.47));
     const z = comba(x, y) * peso;
     const s = separacion(x, y);

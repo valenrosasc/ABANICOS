@@ -17,7 +17,7 @@ export function Fila({ fotos, haciaLaDerecha = false, pausada, quieta }: Props) 
           quieta
             ? undefined
             : {
-                animation: `deslizar ${fotos.length * 14}s linear infinite ${haciaLaDerecha ? "reverse" : ""}`,
+                animation: `deslizar ${fotos.length * 22}s linear infinite ${haciaLaDerecha ? "reverse" : ""}`,
                 animationPlayState: pausada ? "paused" : "running",
               }
         }
@@ -26,18 +26,15 @@ export function Fila({ fotos, haciaLaDerecha = false, pausada, quieta }: Props) 
           <ul key={v} aria-hidden={v === 1 || undefined} className="flex">
             {fotos.map((f) => (
               <li key={f.archivo} className="pr-3">
-                <figure className="relative h-[clamp(210px,42svh,440px)] overflow-hidden" style={{ aspectRatio: Math.max(f.ancho / f.alto, 0.95) }}>
+                <div className="relative aspect-[4/3] w-[78vw] sm:aspect-[7/4] sm:w-[40vw]">
                   <Image
                     src={`/imagenes/proceso/${f.archivo}.webp`}
                     alt={v === 0 ? f.pie : ""}
                     fill
-                    sizes="(max-width: 640px) 80vw, 45vw"
-                    className="object-cover"
+                    sizes="(max-width: 640px) 78vw, 40vw"
+                    className="object-cover brightness-80"
                   />
-                  <figcaption className="absolute inset-x-0 bottom-0 bg-linear-to-t from-cafe/85 to-transparent px-4 pt-12 pb-3 text-base font-medium text-crudo sm:text-lg">
-                    {f.pie}
-                  </figcaption>
-                </figure>
+                </div>
               </li>
             ))}
           </ul>

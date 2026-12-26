@@ -19,9 +19,9 @@ const ANCHO_MD = 768;
 
 /** Posturas del abanico a lo largo del recorrido (0 = arriba, 1 = final). */
 const POSTURAS = [
-  { en: 0, giro: -0.3, inclina: 0.06, ladea: -0.08, zoom: 1, lado: 0 },
-  { en: 0.34, giro: 0.95, inclina: 0.22, ladea: 0.12, zoom: 1.12, lado: 0.2 },
-  { en: 0.62, giro: 3.5, inclina: -0.12, ladea: -0.14, zoom: 1.08, lado: 0 },
+  { en: 0, giro: -0.16, inclina: 0.04, ladea: 0, zoom: 1, lado: 0 },
+  { en: 0.34, giro: 0.95, inclina: 0.22, ladea: 0.08, zoom: 1.12, lado: 0.2 },
+  { en: 0.62, giro: 3.5, inclina: -0.12, ladea: -0.05, zoom: 1.08, lado: 0 },
   { en: 1, giro: Math.PI * 2, inclina: 0, ladea: 0, zoom: 0.92, lado: 0.2 },
 ];
 
@@ -95,7 +95,7 @@ function Abanico({ progreso, alEstarListo }: PropsEscena) {
     g.rotation.set(
       p.inclina - pointer.y * 0.06,
       p.giro + Math.sin(t * 0.9) * 0.09 + pointer.x * 0.1,
-      p.ladea + Math.sin(t * 0.9 + 0.6) * 0.03,
+      p.ladea + Math.sin(t * 0.9) * 0.012,
     );
     const base = Math.min(viewport.width / 3.2, viewport.height / 2.95, 1.45);
     g.scale.setScalar(base * p.zoom);
@@ -109,24 +109,26 @@ function Abanico({ progreso, alEstarListo }: PropsEscena) {
   const cara = {
     map: piezas.tejido,
     bumpMap: piezas.tejido,
-    bumpScale: 1.2,
-    roughness: 1,
+    bumpScale: 1.3,
     alphaTest: 0.5,
+    // Suaviza el borde recortado; sin esto se ve dentado.
+    alphaToCoverage: true,
     side: DoubleSide,
   };
   return (
     <group ref={grupo}>
       <mesh geometry={piezas.frente}>
-        <meshStandardMaterial {...cara} />
+        {/* Mate a propósito: el brillo agrisaba las hebras oscuras. */}
+        <meshLambertMaterial {...cara} />
       </mesh>
       <mesh geometry={piezas.dorso}>
-        <meshStandardMaterial {...cara} />
+        <meshLambertMaterial {...cara} />
       </mesh>
       <mesh geometry={piezas.canto}>
         <meshStandardMaterial color="#8f6c34" roughness={0.9} side={DoubleSide} />
       </mesh>
       <mesh geometry={piezas.aro}>
-        <meshStandardMaterial map={piezas.madera} roughness={0.55} />
+        <meshStandardMaterial map={piezas.madera} roughness={0.42} />
       </mesh>
     </group>
   );
@@ -150,9 +152,13 @@ export default function EscenaAbanico({ activa = true, ...props }: PropsEscena) 
       gl={{ alpha: true, antialias: true }}
       style={{ touchAction: "pan-y" }}
     >
-      <ambientLight intensity={1.5} />
-      <directionalLight position={[-3, 4, 5]} intensity={2.3} color="#fff1df" />
-      <directionalLight position={[4, 1, -5]} intensity={2} color="#ffd9c4" />
+      {/* Luz de estudio: cálida desde arriba, relleno suave al otro lado y dos
+          contraluces que dibujan el borde cuando el abanico gira. */}
+      <hemisphereLight args={["#fff4e2", "#a8604c", 1.9]} />
+      <directionalLight position={[-2.5, 4.5, 5]} intensity={2.9} color="#fff0d8" />
+      <directionalLight position={[4, 1.5, 5]} intensity={0.8} color="#ffe3cf" />
+      <directionalLight position={[4, 2, -5]} intensity={2.4} color="#ffe0b8" />
+      <directionalLight position={[-4, 2, -5]} intensity={1.6} color="#ffe0b8" />
       <Abanico {...props} />
     </Canvas>
   );

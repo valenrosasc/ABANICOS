@@ -52,7 +52,7 @@ export function Portada() {
       ref={seccion}
       className="relative h-[230vh] bg-vino motion-reduce:h-auto"
     >
-      <div className="sticky top-0 h-svh overflow-hidden">
+      <div className="sticky top-0 h-svh overflow-hidden bg-[radial-gradient(ellipse_60%_65%_at_50%_52%,#8a2a3a,var(--color-vino))]">
         <h1
           className={`absolute inset-x-0 top-[10svh] text-center font-titulo text-[25vw] leading-[0.92] sm:top-[13svh] sm:text-[14.4vw] sm:leading-none sm:whitespace-nowrap text-paja transition-opacity duration-500 ${momento >= 0 && !quieto ? "opacity-20" : ""}`}
         >

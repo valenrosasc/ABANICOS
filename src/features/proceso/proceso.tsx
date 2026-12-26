@@ -5,7 +5,7 @@ import { useMovimientoReducido } from "@/lib/use-media-query";
 import { Fila } from "./fila";
 import { materia, tejido } from "./fotos";
 
-const conCredito = [...materia, ...tejido].filter((f) => f.credito);
+const fotos = [...materia, ...tejido];
 
 export function Proceso() {
   const [pausada, setPausada] = useState(false);
@@ -35,14 +35,14 @@ export function Proceso() {
             Créditos de las fotos
           </summary>
           <p className="pb-2">
-            Algunas fotos son provisionales y no muestran nuestro taller. Se recortaron y
+            Estas fotos son provisionales y no muestran nuestro taller. Se recortaron y
             comprimieron.
           </p>
           <ul className="grid gap-1">
-            {conCredito.map(({ archivo, pie, credito }) => (
+            {fotos.map(({ archivo, pie, credito }) => (
               <li key={archivo}>
-                <a className="underline underline-offset-2" href={credito?.enlace}>{pie}</a>
-                {`: ${credito?.autor}, ${credito?.licencia}`}
+                <a className="underline underline-offset-2" href={credito.enlace}>{pie}</a>
+                {`: ${credito.autor}, ${credito.licencia}`}
               </li>
             ))}
           </ul>
